@@ -308,8 +308,9 @@ export default function DeploymentTheme({ children }: { children: React.ReactNod
     [withdrawn, envTheme],
   );
 
-  const props: Omit<ComponentProps<typeof ThemeProvider>, 'children'> = {
-    ...(envTheme && { initialTheme: 'system', themeRGB: envTheme }),
+const props: Omit<ComponentProps<typeof ThemeProvider>, 'children'> = {
+    initialTheme: 'light',
+    ...(envTheme && { initialTheme: 'light', themeRGB: envTheme }),
     ...(themeDefinition && { themeDefinition }),
     ...(storedTheme && 'definition' in storedTheme && { themeDefinition: storedTheme.definition }),
     ...(storedTheme &&
